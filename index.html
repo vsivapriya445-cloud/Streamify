@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Streamify - Home</title>
+
+<script>
+  let p = new URLSearchParams(window.location.search);
+  if (!localStorage.getItem("streamifyUser") && !p.get("user")) {
+    window.location.href = "login.html";
+  }
+</script>
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#0f0f1a;color:#fff}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:16px 40px;background:#0f0f1a;position:sticky;top:0;z-index:100}
+  .logo{font-size:24px;font-weight:bold}
+  .nav-right{display:flex;align-items:center;gap:25px}
+  .nav-right a{color:#fff;text-decoration:none;font-size:16px}
+  .hero{height:62vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(to bottom,#1a1a2e,#000)}
+  .hero h1{font-size:52px;margin-bottom:15px}
+  .hero p{font-size:17px;margin-bottom:25px}
+  .hero a{background:#e50914;color:#fff;padding:13px 28px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:18px}
+  .section{padding:35px 40px}
+  .section h2{font-size:24px;margin-bottom:20px}
+  .cards{display:flex;gap:16px;overflow-x:auto;padding-bottom:10px}
+  .card{min-width:200px;height:300px;border-radius:14px;overflow:hidden;cursor:pointer;position:relative;flex-shrink:0}
+  .card img{width:100%;height:100%;object-fit:cover}
+  .card:hover{transform:scale(1.05);transition:0.3s}
+  .badge{position:absolute;top:10px;left:10px;background:#e50914;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+  .title{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#000);padding:30px 10px 10px;font-weight:bold}
+  .plans{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+  .plan{background:#1a1a2e;border:2px solid #333;border-radius:16px;padding:25px;width:280px;text-align:center}
+  .plan.popular{border-color:#e50914;transform:scale(1.05)}
+  .plan h3{font-size:22px;margin-bottom:10px}
+  .price{font-size:32px;font-weight:bold;color:#e50914;margin:10px 0}
+  .plan p{color:#ccc;margin:8px 0;font-size:14px}
+  .plan button{background:#e50914;color:#fff;border:none;padding:11px 25px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:12px;width:100%}
+  footer{text-align:center;padding:25px;color:#888}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🎬 Streamify</div>
+  <div class="nav-right">
+    <a href="index.html">Home</a>
+    <a href="mylist.html">My List</a>
+    <a href="search.html">Search</a>
+    <a href="login.html" id="loginBtn">Login</a>
+    <div id="profileBox" style="display:none;position:relative;cursor:pointer;">
+      <img src="https://i.pravatar.cc/40" style="width:38px;height:38px;border-radius:50%;border:2px solid #e50914;">
+      <div id="profileMenu" style="display:none;position:absolute;right:0;top:48px;background:#222;padding:12px;border-radius:8px;width:160px;z-index:99;">
+        <p id="userName" style="margin:0;">Hi, User</p>
+        <hr style="margin:8px 0;">
+        <a href="#" style="display:block;margin:0 0 8px 0;">My Profile</a>
+        <a href="#" onclick="logout()" style="display:block;margin:0;color:red;">Logout</a>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Unlimited Movies & Series</h1>
+  <p>Watch Anywhere. Anytime. Subscribe Now.</p>
+  <a href="#subscription">▶ Start Watching</a>
+</div>
+
+<div class="section">
+  <h2>🔥 Trending Movies</h2>
+  <div class="cards">
+    <div class="card"><img src="kalki.jpg"><div class="title">Kalki 2898 AD</div></div>
+    <div class="card"><img src="pushpa.jpg"><div class="title">Pushpa 2</div></div>
+    <div class="card"><img src="devara.jpg"><div class="title">Devara</div></div>
+    <div class="card"><img src="rrr.jpg"><div class="title">RRR</div></div>
+    <div class="card"><img src="kgf.jpg"><div class="title">KGF Chapter 2</div></div>
+    <div class="card"><img src="jawan.jpg"><div class="title">Jawan</div></div>
+    <div class="card"><img src="avengers.jpg"><div class="title">Avengers</div></div>
+    <div class="card"><img src="salaar.jpg"><div class="title">Salaar</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>📺 Popular Series</h2>
+  <div class="cards">
+    <div class="card"><span class="badge">SERIES</span><img src="mrqueen.jpg"><div class="title">Mr Queen</div></div>
+    <div class="card"><span class="badge">SERIES</span><img src="geethanjali.jpg"><div class="title">Geethanjali</div></div>
+    <div class="card"><span class="badge">SERIES</span><img src="heartbeat.jpg"><div class="title">Heart Beat</div></div>
+    <div class="card"><span class="badge">SERIES</span><img src="justmarried.jpg"><div class="title">Just Married</div></div>
+    <div class="card"><span class="badge">SERIES</span><img src="whenifly.jpg"><div class="title">When I Fly</div></div>
+    <div class="card"><span class="badge">SERIES</span><img src="shoulder.jpg"><div class="title">Shoulder</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>🎬 All Movies & Series - 20</h2>
+  <div class="cards">
+    <div class="card"><img src="kalki.jpg"><div class="title">1. Kalki</div></div>
+    <div class="card"><img src="pushpa.jpg"><div class="title">2. Pushpa 2</div></div>
+    <div class="card"><img src="devara.jpg"><div class="title">3. Devara</div></div>
+    <div class="card"><img src="rrr.jpg"><div class="title">4. RRR</div></div>
+    <div class="card"><img src="kgf.jpg"><div class="title">5. KGF</div></div>
+    <div class="card"><img src="jawan.jpg"><div class="title">6. Jawan</div></div>
+    <div class="card"><img src="avengers.jpg"><div class="title">7. Avengers</div></div>
+    <div class="card"><img src="salaar.jpg"><div class="title">8. Salaar</div></div>
+    <div class="card"><img src="mrqueen.jpg"><div class="title">9. Mr Queen</div></div>
+    <div class="card"><img src="geethanjali.jpg"><div class="title">10. Geethanjali</div></div>
+    <div class="card"><img src="heartbeat.jpg"><div class="title">11. Heart Beat</div></div>
+    <div class="card"><img src="justmarried.jpg"><div class="title">12. Just Married</div></div>
+    <div class="card"><img src="whenifly.jpg"><div class="title">13. When I Fly</div></div>
+    <div class="card"><img src="shoulder.jpg"><div class="title">14. Shoulder</div></div>
+    <div class="card"><img src="kalki.jpg"><div class="title">15. Kalki Part 2</div></div>
+    <div class="card"><img src="pushpa.jpg"><div class="title">16. Pushpa</div></div>
+    <div class="card"><img src="rrr.jpg"><div class="title">17. RRR Special</div></div>
+    <div class="card"><img src="avengers.jpg"><div class="title">18. Avengers Endgame</div></div>
+    <div class="card"><img src="kgf.jpg"><div class="title">19. KGF Chapter 1</div></div>
+    <div class="card"><img src="salaar.jpg"><div class="title">20. Salaar Part 2</div></div>
+  </div>
+</div>
+
+<div class="section" id="subscription">
+  <h2 style="text-align:center;">💎 Choose Your Subscription</h2>
+  <p style="text-align:center;color:#aaa;margin-bottom:25px;">Cancel anytime. Watch on any device.</p>
+  <div class="plans">
+    <div class="plan"><h3>Basic</h3><div class="price">₹149 / month</div><p>✔ 720p Quality</p><p>✔ 1 Device</p><p>✔ Mobile Only</p><p>✖ No Downloads</p><button onclick="subscribe('Basic - ₹149')">Subscribe</button></div>
+    <div class="plan popular"><h3>⭐ Standard - Most Popular</h3><div class="price">₹299 / month</div><p>✔ 1080p Full HD</p><p>✔ 2 Devices</p><p>✔ Download Available</p><p>✔ All Movies & Series</p><button onclick="subscribe('Standard - ₹299')">Subscribe</button></div>
+    <div class="plan"><h3>Premium</h3><div class="price">₹499 / month</div><p>✔ 4K Ultra HD</p><p>✔ 4 Devices</p><p>✔ Download + Offline</p><p>✔ Early Access</p><button onclick="subscribe('Premium - ₹499')">Subscribe</button></div>
+  </div>
+</div>
+
+<footer>© 2026 Streamify - Made with ❤️</footer>
+
+<script>
+  let params2 = new URLSearchParams(window.location.search);
+  let user = params2.get("user") || localStorage.getItem("streamifyUser");
+
+  if (user) {
+    document.getElementById("loginBtn").style.display = "none";
+    document.getElementById("profileBox").style.display = "block";
+    document.getElementById("userName").innerText = "Hi, " + decodeURIComponent(user);
+  }
+
+  document.getElementById("profileBox").onclick = function() {
+    let m = document.getElementById("profileMenu");
+    m.style.display = m.style.display === "none" ? "block" : "none";
+  }
+  function logout() {
+    localStorage.clear();
+    window.location.href = "login.html";
+  }
+  function subscribe(plan) {
+    alert("You selected: " + plan + "\nSubscription Activated! 🎉");
+    localStorage.setItem("streamifyPlan", plan);
+  }
+</script>
+</body>
+</html>

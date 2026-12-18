@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Streamify</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#0f0f1a;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .logo{font-size:36px;font-weight:bold;margin-bottom:30px}
+  .box{background:#1a1a2e;padding:35px;border-radius:16px;width:360px;text-align:center}
+  .box h2{margin-bottom:25px;font-size:26px}
+  input{width:100%;padding:13px;border:none;border-radius:10px;margin-bottom:15px;font-size:16px;outline:none}
+  .login-btn{width:100%;background:#e50914;color:#fff;border:none;padding:13px;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
+  .login-btn:hover{background:#c40812}
+  .link{margin-top:15px;color:#fff}
+  .link a{color:#ffcc00;text-decoration:none;font-weight:bold}
+  #msg{color:#ff6b6b;margin-top:10px;font-size:14px;min-height:20px}
+</style>
+</head>
+<body>
+
+<div class="logo">🎬 Streamify</div>
+
+<div class="box">
+  <h2>Login</h2>
+  <!-- FORM LEKU - Refresh avvakunda -->
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+  <button class="login-btn" onclick="doLogin()">Login</button>
+  <p id="msg"></p>
+  <p class="link">New User? <a href="signup.html">Sign Up</a></p>
+  <p class="link"><a href="index.html">Back to Home</a></p>
+</div>
+
+<script>
+function doLogin(){
+  let email = document.getElementById("email").value.trim();
+  let pass = document.getElementById("password").value.trim();
+
+  if(!email || !pass){
+    document.getElementById("msg").innerText = "Email & Password ivvu!";
+    return;
+  }
+
+  // 1. SAVE - Idhe mukhyam! Idi lekapothe Profile radhu
+  localStorage.setItem("streamifyUser", email);
+  localStorage.setItem("streamifyLoggedIn", "true");
+
+  // 2. HOME ki pampisthundi
+  alert("Login Success! Welcome " + email);
+  window.location.href = "index.html?user=" +encodeURIComponent(email);
+}
+</script>
+
+</body>
+</html>

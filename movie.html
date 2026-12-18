@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Streamify - Movie</title>
+<style>
+body{background:#0f0f0f;color:white;font-family:Arial;margin:0;padding:20px;text-align:center}
+h1{color:#e50914}
+img{width:300px;height:430px;object-fit:cover;border-radius:12px}
+button{background:#e50914;color:white;border:none;padding:12px 25px;font-size:18px;border-radius:8px;cursor:pointer;margin:5px}
+a{color:white;text-decoration:none}
+</style>
+</head>
+<body>
+<a href="search.html">⬅ Back to Search</a>
+<h1 id="title">Loading...</h1>
+<img id="poster" src="">
+<p id="info"></p>
+<p id="desc"></p>
+<button onclick="playTrailer()" style="background:#e50914;color:white;padding:12px 25px;border:none;border-radius:8px;font-size:16px;cursor:pointer;">▶ Play Trailer</button>
+
+<script>
+function playTrailer(){
+  let name = new URLSearchParams(window.location.search).get("m");
+
+  let trailers = {
+    // 🎬 MOVIES - 8
+    "kalki": "https://www.youtube.com/results?search_query=Kalki+2898+AD+Official+Trailer",
+    "pushpa": "https://www.youtube.com/results?search_query=Pushpa+2+Official+Trailer",
+    "avengers": "https://www.youtube.com/results?search_query=Avengers+Endgame+Official+Trailer",
+    "rrr": "https://www.youtube.com/results?search_query=RRR+Official+Trailer",
+    "salaar": "https://www.youtube.com/results?search_query=Salaar+Official+Trailer",
+    "devara": "https://www.youtube.com/results?search_query=Devara+Official+Trailer",
+    "jawan": "https://www.youtube.com/results?search_query=Jawan+Official+Trailer",
+    "kgf": "https://www.youtube.com/results?search_query=KGF+Chapter+2+Official+Trailer",
+
+    // 📺 SERIES - 6
+    "geethanjali": "https://www.youtube.com/results?search_query=geethanjali+Official+Trailer",
+    "whenifly": "https://www.youtube.com/results?search_query=When+I+Fly+Towards+You+Trailer",
+    "mrqueen": "https://www.youtube.com/results?search_query=Mr+Queen+Official+Trailer",
+    "justmarried": "https://www.youtube.com/results?search_query=Just+Married+Trailer",
+    "heartbeat": "https://www.youtube.com/results?search_query=Heart+Beat+Series+Trailer",
+    "shoulder": "https://www.youtube.com/results?search_query=Put+Your+Head+On+My+Shoulder+Trailer"
+  };
+
+  let link = trailers[name];
+  if(link){
+    window.open(link, "_blank");
+  } else {
+    alert("Trailer Not Found!");
+  }
+}
+</script>
+<button onclick="addToMyList()" style="background:#333;color:white;padding:12px 25px;border:none;border-radius:8px;font-size:16px;cursor:pointer;">+ My List</button>
+
+<script>
+function addToMyList(){
+  // URL nunchi movie peru teesukuntundhi - ex: movie.html?m=salaar
+  let params = new URLSearchParams(window.location.search);
+  let id = params.get("m");
+
+  // Idhi lekapothe, page lo unna Title nunchi teesukuntundhi
+  if(!id){
+    id = document.querySelector("h1").innerText.toLowerCase();
+  }
+
+  let myList = JSON.parse(localStorage.getItem("myList") || "[]");
+  
+  if(myList.includes(id)){
+    alert("Already in My List! ❤️");
+  } else {
+    myList.push(id);
+    localStorage.setItem("myList", JSON.stringify(myList));
+    alert("Added to My List! ❤️ - " + id);
+  }
+}
+</script>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>My List - Streamify</title>
+<style>
+body{background:#0f0f0f;color:white;font-family:Arial;padding:20px}
+h1{color:#e50914}
+.grid{display:flex;flex-wrap:wrap;gap:15px}
+.card{background:#222;width:180px;padding:10px;border-radius:10px;text-align:center}
+.card img{width:100%;height:260px;object-fit:cover;border-radius:8px}
+button{background:#e50914;color:white;border:none;padding:8px 15px;border-radius:5px;cursor:pointer}
+a{color:white;text-decoration:none}
+</style>
+</head>
+<body>
+<a href="index.html">⬅ Back to Home</a>
+<h1>❤️ My List</h1>
+<div class="grid" id="myListBox"></div>
+<p id="emptyMsg">My List Empty - Movies add cheyyi!</p>
+
+<script>
+let allMovies = {
+  "kalki": ["Kalki 2898 AD", "kalki.jpg"],
+  "pushpa": ["Pushpa 2", "pushpa.jpg"],
+  "avengers": ["Avengers", "avengers.jpg"],
+  "rrr": ["RRR", "rrr.jpg"],
+  "salaar": ["Salaar", "salaar.jpg"],
+  "devara": ["Devara", "devara.jpg"],
+  "jawan": ["Jawan", "jawan.jpg"],
+  "kgf": ["KGF Chapter 2", "kgf.jpg"],
+  "geethanjali": ["Geethanjali", "geethanjali.jpg"],
+  "whenifly": ["When I Fly Towards You", "whenifly.jpg"],
+  "mrqueen": ["Mr. Queen", "mrqueen.jpg"],
+  "justmarried": ["Just Married", "justmarried.jpg"],
+  "heartbeat": ["Heart Beat", "heartbeat.jpg"],
+  "shoulder": ["Put Your Head On My Shoulder", "shoulder.jpg"]
+};
+let id = new URLSearchParams(window.location.search).get("m");
+let movie = allMovies[id];
+if (movie) {
+  document.getElementById("title").innerText = movie[0];
+  document.getElementById("poster").src = movie[1];
+}
+let myList = JSON.parse(localStorage.getItem("myList") || "[]");
+let box = document.getElementById("myListBox");
+
+if(myList.length > 0){
+  document.getElementById("emptyMsg").style.display = "none";
+  myList.forEach(function(id){
+    if(allMovies[id]){
+      box.innerHTML += `<div class="card"><img src="${allMovies[id][1]}"><h3>${allMovies[id][0]}</h3><button onclick="removeItem('${id}')">Remove ❌</button></div>`;
+    }
+  });
+}
+
+function removeItem(id){
+  let newList = myList.filter(x => x != id);
+  localStorage.setItem("myList", JSON.stringify(newList));
+  location.reload();
+}
+</script>
+</body>
+</html>
+
+
+<script>
+let params = new URLSearchParams(window.location.search);
+let m = params.get("m") || "kalki";
+let data = {
+kalki:{t:"Kalki 2898 AD",img:"kalki.jpg",info:"⭐ 8.5 | Sci-Fi | 2024",desc:"A modern-day avatar of Vishnu descends to earth to protect the world."},
+pushpa:{t:"Pushpa 2",img:"pushpa.jpg",info:"⭐ 8.2 | Action | 2024",desc:"Pushpa Raj returns, bigger and more powerful than ever."},
+avengers:{t:"Avengers",img:"avengers.jpg",info:"⭐ 8.4 | Action | 2019",desc:"The Avengers assemble one last time to save the universe."},
+rrr:{t:"RRR",img:"rrr.jpg",info:"⭐ 8.0 | Action | 2022",desc:"Two freedom fighters fight for their country."},
+salaar:{t:"Salaar",img:"salaar.jpg",info:"⭐ 8.1 | Action | 2023",desc:"A gang leader tries to fulfil a promise made to his dying friend."},
+devara:{t:"Devara",img:"devara.jpg",info:"⭐ 7.5 | Action | 2024",desc:"A fearless man returns to protect his coastal village."},
+jawan:{t:"Jawan",img:"jawan.jpg",info:"⭐ 7.0 | Action | 2023",desc:"A soldier sets out to correct the wrongs in society."},
+kgf:{t:"KGF Chapter 2",img:"kgf.jpg",info:"⭐ 8.2 | Action | 2022",desc:"Rocky now must protect his supremacy at KGF."}
+};
+document.getElementById("title").innerText = data[m].t;
+document.getElementById("poster").src = data[m].img;
+document.getElementById("info").innerText = data[m].info;
+document.getElementById("desc").innerText = data[m].desc;
+</script>
+</body>
+</html>

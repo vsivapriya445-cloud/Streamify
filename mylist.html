@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My List</title>
+<style>
+  body{background:#0f0f0f;color:white;font-family:Arial;padding:20px}
+  a{color:white;text-decoration:none}
+  h1{color:#e50914}
+  .grid{display:flex;gap:15px;flex-wrap:wrap}
+  .card{background:#1c1c1c;border-radius:10px;width:180px;overflow:hidden;text-align:center;padding-bottom:10px}
+  .card img{width:100%;height:250px;object-fit:cover}
+  .card button{background:#e50914;color:white;border:none;padding:8px;border-radius:5px;cursor:pointer;width:90%}
+</style>
+</head>
+<body>
+<a href="index.html">← Back to Home</a>
+<h1>❤️ My List</h1>
+<div class="grid" id="myListBox"></div>
+<script>
+let myList = JSON.parse(localStorage.getItem("myList")) || [];
+let box = document.getElementById("myListBox");
+
+// NEE FOLDER LO UNNA CORRECT POSTERS - Ive!
+let posters = {
+  "kalki 2898 ad": "kalki.jpg",
+  "kalki": "kalki.jpg",
+  "pushpa 2": "pushpa.jpg",
+  "pushpa": "pushpa.jpg",
+  "devara": "devara.jpg",
+  "rrr": "rrr.jpg",
+  "kgf chapter 2": "kgf.jpg",
+  "kgf": "kgf.jpg",
+  "jawan": "jawan.jpg",
+  "avengers": "avengers.jpg",
+  "salaar": "salaar.jpg",
+  "mr queen": "mrqueen.jpg",
+  "geethanjali": "geethanjali.jpg",
+  "heart beat": "heartbeat.jpg",
+  "heartbeat": "heartbeat.jpg",
+  "just married": "justmarried.jpg",
+  "when i fly": "whenifly.jpg",
+  "shoulder": "shoulder.jpg"
+};
+
+myList.forEach(item => {
+  let n = typeof item === "string" ? item : item.name;
+  let key = n.toLowerCase().trim();
+  let img = posters[key] || (key + ".jpg");
+  box.innerHTML += `<div class="card"><img src="${img}"><h3>${n}</h3><button onclick="removeMovie('${n}')">Remove</button></div>`;
+});
+function removeMovie(name){
+  let list = JSON.parse(localStorage.getItem("myList")) || [];
+  list = list.filter(m => (typeof m === "string" ? m : m.name) !== name);
+  localStorage.setItem("myList", JSON.stringify(list));
+  location.reload();
+}
+</script>
+</body>
+</html>
